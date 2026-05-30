@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: taxi-ai-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        scope: build,runtime
+      - key: GEMINI_API_KEY
+        scope: build,runtime
+      - key: DATABASE_URL
+        value: sqlite:///./smart_driver.db
+        scope: build,runtime
